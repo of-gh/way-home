@@ -106,7 +106,7 @@ export default function TripStatus() {
 
         <button
           onClick={() => navigate(-1)}
-          className="w-full py-3 rounded-2xl bg-transparent border border-gray-200 text-navy font-medium text-sm hover:bg-gray-50 transition-colors"
+          className="w-full py-4 rounded-2xl bg-transparent border border-gray-200 text-navy font-medium text-sm hover:bg-gray-50 transition-colors"
         >
           Cancel Request
         </button>

@@ -81,14 +81,14 @@ export default function EnRoute() {
         <div className="flex gap-3">
           <button
             onClick={() => {}}
-            className="flex-1 py-3 rounded-2xl bg-gray-100 border border-gray-200 flex items-center justify-center gap-2 text-sm text-gray-600 font-medium hover:bg-gray-200 transition-colors"
+            className="flex-1 py-4 rounded-2xl bg-gray-100 border border-gray-200 flex items-center justify-center gap-2 text-sm text-gray-600 font-medium hover:bg-gray-200 transition-colors"
           >
             <Share2 className="w-4 h-4" />
             <span>Share Trip</span>
           </button>
           <button
             onClick={() => {}}
-            className="flex-1 py-3 rounded-2xl bg-white border border-gray-200 flex items-center justify-center gap-2 text-sm text-gray-600 font-medium hover:bg-gray-50 transition-colors"
+            className="flex-1 py-4 rounded-2xl bg-white border border-gray-200 flex items-center justify-center gap-2 text-sm text-gray-600 font-medium hover:bg-gray-50 transition-colors"
           >
             <ShieldAlert className="w-4 h-4 text-red-500" />
             <span>Safety SOS</span>

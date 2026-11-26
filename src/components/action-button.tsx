@@ -16,7 +16,7 @@ export function ActionButton({
   return (
     <Button
       onClick={onClick}
-      className={`w-full py-4 rounded-2xl bg-wayhome-yellow text-wayhome-navy font-bold text-lg shadow-lg hover:shadow-xl transition-all disabled:opacity-50 ${className}`}
+      className={`w-full h-auto py-4 rounded-2xl bg-wayhome-yellow text-wayhome-navy font-semibold text-base shadow-lg hover:shadow-xl transition-all disabled:opacity-50 ${className}`}
       disabled={disabled}
     >
       {children}
