@@ -1,7 +1,7 @@
-import DestinationEntry from "./DestinationEntry";
+import Landing from "./Landing";
 
 const Index = () => {
-  return <DestinationEntry />;
+  return <Landing />;
 };
 
 export default Index;
