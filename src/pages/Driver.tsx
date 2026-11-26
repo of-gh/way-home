@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { MapPin, Clock, ChevronRight, Car } from "lucide-react";
 import { ActionButton } from "@/components/action-button";
 import { Button } from "@/components/ui/button";
@@ -32,7 +33,19 @@ const AVAILABLE_RIDES: AvailableRide[] = [
 ];
 
 export default function Driver() {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<"available" | "active">("available");
+
+  useEffect(() => {
+    const token = localStorage.getItem("wayhome_driver_token");
+    if (!token) {
+      navigate("/driver-auth");
+    }
+  }, [navigate]);
+
+  if (!localStorage.getItem("wayhome_driver_token")) {
+    return null;
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">

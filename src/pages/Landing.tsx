@@ -91,7 +91,7 @@ export default function Landing() {
               subtitle="Earn by driving others home"
               icon={UserRound}
               accent="gray"
-              onSelect={() => navigate("/driver")}
+              onSelect={() => navigate("/driver-auth")}
             />
           </div>
 
