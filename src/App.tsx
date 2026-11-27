@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import Landing from "./pages/Landing";
+import RiderAuth from "./pages/RiderAuth";
 import DriverAuth from "./pages/DriverAuth";
 import Rider from "./pages/Rider";
 import Driver from "./pages/Driver";
@@ -26,8 +27,9 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/landing" element={<Landing />} />
-          <Route path="/driver-auth" element={<DriverAuth />} />
+          <Route path="/rider-auth" element={<RiderAuth />} />
           <Route path="/rider" element={<Rider />} />
+          <Route path="/driver-auth" element={<DriverAuth />} />
           <Route path="/driver" element={<Driver />} />
           <Route path="/destination" element={<DestinationEntry />} />
           <Route path="/driver-selection" element={<DriverSelection />} />

@@ -84,7 +84,7 @@ export default function Landing() {
               subtitle="Ride home in your own car"
               icon={Car}
               accent="yellow"
-              onSelect={() => navigate("/rider")}
+              onSelect={() => navigate("/rider-auth")}
             />
             <RoleCard
               title="Apply as a Driver"
