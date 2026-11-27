@@ -4,6 +4,10 @@ import { Header } from "@/components/header";
 import { DriverCard } from "@/components/driver-card";
 import { ActionButton } from "@/components/action-button";
 
+interface DriverSelectionState {
+  destination?: string;
+}
+
 interface DriverOption {
   id: string;
   name: string;
@@ -15,46 +19,14 @@ interface DriverOption {
   featured: boolean;
 }
 
-const DRIVERS: DriverOption[] = [
-  {
-    id: "1",
-    name: "Wayhome Driver",
-    rating: 4.9,
-    trips: "640+ vehicles driven",
-    vehicle: "Toyota Camry • LSR-452-XY",
-    eta: "4 mins",
-    price: "₦12,500",
-    featured: true,
-  },
-  {
-    id: "2",
-    name: "Executive Chauffeur",
-    rating: 4.9,
-    trips: "Senior vetted specialist",
-    vehicle: "6 mins away",
-    eta: "6 mins",
-    price: "₦18,000",
-    featured: false,
-  },
-  {
-    id: "3",
-    name: "Scheduled Pickup",
-    rating: 4.9,
-    trips: "Reserve a driver for a set time tonight",
-    vehicle: "",
-    eta: "",
-    price: "₦14,000",
-    featured: false,
-  },
-];
-
 export default function DriverSelection() {
   const navigate = useNavigate();
   const location = useLocation();
-  const [selected, setSelected] = useState<string | null>("1");
-
   const destination =
-    (location.state as { destination?: string })?.destination || "";
+    ((location.state as DriverSelectionState | undefined)?.destination) || "";
+  const [selected, setSelected] = useState<string | null>(null);
+
+  const drivers: DriverOption[] = [];
 
   const handleConfirm = () => {
     if (!selected) return;
@@ -105,19 +77,34 @@ export default function DriverSelection() {
           <div className="flex-1">
             <div className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Destination</div>
             <div className="text-sm font-medium text-navy">
-              Home — Block 4, Lekki Phase 1
+              {destination || "Enter destination address"}
             </div>
           </div>
         </div>
 
         <div className="space-y-3">
-          {DRIVERS.map((driver) => (
-            <DriverCard
-              key={driver.id}
-              {...driver}
-              onSelect={() => setSelected(driver.id)}
-            />
-          ))}
+          {drivers.length === 0 ? (
+            <div className="text-center py-12">
+              <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 mx-auto mb-4">
+                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <h3 className="text-lg font-medium text-navy">No drivers available</h3>
+              <p className="text-sm text-gray-500 mt-1">
+                Check back soon for nearby drivers.
+              </p>
+            </div>
+          ) : (
+            drivers.map((driver) => (
+              <DriverCard
+                key={driver.id}
+                {...driver}
+                onSelect={() => setSelected(driver.id)}
+              />
+            ))
+          )}
         </div>
 
         <div className="mt-6 p-4 rounded-2xl bg-gray-100 border border-gray-200">
@@ -131,7 +118,7 @@ export default function DriverSelection() {
         </div>
 
         <ActionButton onClick={handleConfirm} disabled={!selected}>
-          Confirm {selected === "1" ? "Wayhome Driver" : "Selection"} • {selected === "1" ? "₦12,500" : selected === "2" ? "₦18,000" : "₦14,000"}
+          Confirm Selection
         </ActionButton>
       </div>
     </div>

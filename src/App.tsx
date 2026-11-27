@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import Landing from "./pages/Landing";
 import RiderAuth from "./pages/RiderAuth";
 import DriverAuth from "./pages/DriverAuth";
+import ProfileSetup from "./pages/ProfileSetup";
 import Rider from "./pages/Rider";
 import Driver from "./pages/Driver";
 import DestinationEntry from "./pages/DestinationEntry";
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/landing" element={<Landing />} />
           <Route path="/rider-auth" element={<RiderAuth />} />
+          <Route path="/profile-setup" element={<ProfileSetup />} />
           <Route path="/rider" element={<Rider />} />
           <Route path="/driver-auth" element={<DriverAuth />} />
           <Route path="/driver" element={<Driver />} />

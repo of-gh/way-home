@@ -1,17 +1,25 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Header } from "@/components/header";
 import { RatingStars } from "@/components/rating-stars";
 import { ActionButton } from "@/components/action-button";
 import { Button } from "@/components/ui/button";
 
-interface RatingState {
-  rating: number;
+interface TripSummaryState {
+  fare?: number;
 }
 
 export default function TripSummary() {
   const navigate = useNavigate();
-  const [rating, setRating] = useState<RatingState>({ rating: 0 });
+  const location = useLocation();
+  const state = location.state as TripSummaryState | undefined;
+  const [rating, setRating] = useState(0);
+
+  const profile = localStorage.getItem("wayhome_profile");
+  const parsedProfile = profile ? JSON.parse(profile) : null;
+  const driverName = parsedProfile?.fullName || "Driver";
+  const vehicle = parsedProfile?.vehicle?.makeModel || "Car";
+  const plate = parsedProfile?.vehicle?.plateNumber || "";
 
   const handleDone = () => {
     navigate("/");
@@ -41,7 +49,7 @@ export default function TripSummary() {
           <span className="px-2 py-1 rounded-full bg-yellow-100 text-wayhome-navy text-xs font-medium">
             Safely Home
           </span>
-          <div className="text-2xl font-bold text-navy">₦12,500</div>
+          <div className="text-2xl font-bold text-navy">₦0</div>
         </div>
 
         <div className="text-2xl font-bold text-navy mb-6">Trip Summary</div>
@@ -50,12 +58,12 @@ export default function TripSummary() {
         <div className="space-y-3 mb-6">
           <div className="flex items-center justify-between p-3 rounded-xl bg-gray-50">
             <span className="text-sm text-gray-500">Driver</span>
-            <span className="text-sm font-medium text-navy">Kunle Ogunleye</span>
+            <span className="text-sm font-medium text-navy">{driverName}</span>
           </div>
           <div className="flex items-center justify-between p-3 rounded-xl bg-gray-50">
             <span className="text-sm text-gray-500">Vehicle Driven</span>
             <span className="text-sm font-medium text-navy">
-              Toyota Camry • LSR-452-XY
+              {vehicle} {plate ? `• ${plate}` : ""}
             </span>
           </div>
           <div className="flex items-center justify-between p-3 rounded-xl bg-gray-50">
@@ -68,10 +76,10 @@ export default function TripSummary() {
           <div className="flex items-center gap-2 mb-3">
             <span className="text-sm font-medium text-navy">Rate your driver</span>
           </div>
-          <RatingStars rating={rating.rating} size={32} />
+          <RatingStars rating={rating} size={32} />
         </div>
 
-        <ActionButton onClick={handleDone} disabled={rating.rating === 0}>
+        <ActionButton onClick={handleDone} disabled={rating === 0}>
           Done
         </ActionButton>
       </div>

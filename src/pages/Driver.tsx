@@ -13,39 +13,35 @@ interface AvailableRide {
   eta: string;
 }
 
-const AVAILABLE_RIDES: AvailableRide[] = [
-  {
-    id: "1",
-    pickup: "Admiralty Way Lounge, Victoria Island",
-    dropoff: "Home — Block 4, Lekki Phase 1",
-    distance: "11.4 km",
-    fare: "₦12,500",
-    eta: "4 mins",
-  },
-  {
-    id: "2",
-    pickup: "Bourdillon Road, Ikoyi",
-    dropoff: "Lekki Phase 1",
-    distance: "6.2 km",
-    fare: "₦8,500",
-    eta: "7 mins",
-  },
-];
-
 export default function Driver() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<"available" | "active">("available");
+  const [availableRides, setAvailableRides] = useState<AvailableRide[]>([]);
 
   useEffect(() => {
     const token = localStorage.getItem("wayhome_driver_token");
-    if (!token) {
+    const profile = localStorage.getItem("wayhome_profile");
+    if (!token || !profile) {
       navigate("/driver-auth");
+      return;
+    }
+    const p = JSON.parse(profile);
+    if (p.role !== "driver") {
+      navigate("/rider");
     }
   }, [navigate]);
 
-  if (!localStorage.getItem("wayhome_driver_token")) {
-    return null;
-  }
+  const token = localStorage.getItem("wayhome_driver_token");
+  const profile = localStorage.getItem("wayhome_profile");
+  if (!token || !profile) return null;
+
+  const p = JSON.parse(profile);
+  const driverInitials = p.fullName
+    .split(" ")
+    .map((n: string) => n[0])
+    .join("")
+    .toUpperCase()
+    .slice(0, 2);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -58,7 +54,7 @@ export default function Driver() {
         </div>
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-full bg-navy flex items-center justify-center text-white text-sm font-medium">
-            KO
+            {driverInitials}
           </div>
         </div>
       </nav>
@@ -97,31 +93,43 @@ export default function Driver() {
 
         {activeTab === "available" ? (
           <div className="space-y-3">
-            {AVAILABLE_RIDES.map((ride) => (
-              <button
-                key={ride.id}
-                className="w-full flex items-center justify-between px-4 py-4 rounded-2xl bg-white border border-gray-100 hover:border-gray-200 transition-colors"
-              >
-                <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-1">
-                    <MapPin className="w-4 h-4 text-gray-400" />
-                    <span className="text-sm font-medium text-navy">
-                      {ride.pickup}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-500">
-                    <Clock className="w-3 h-3" />
-                    <span>{ride.eta} away</span>
-                    <span className="mx-2">•</span>
-                    <span>{ride.distance}</span>
-                  </div>
+            {availableRides.length === 0 ? (
+              <div className="text-center py-20">
+                <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 mx-auto mb-4">
+                  <MapPin className="w-8 h-8" />
                 </div>
-                <div className="text-right">
-                  <div className="text-lg font-bold text-navy">{ride.fare}</div>
-                  <ChevronRight className="w-4 h-4 text-gray-300 mt-1" />
-                </div>
-              </button>
-            ))}
+                <h3 className="text-lg font-medium text-navy">No rides available</h3>
+                <p className="text-sm text-gray-500 mt-1">
+                  Check back later for nearby ride requests.
+                </p>
+              </div>
+            ) : (
+              availableRides.map((ride) => (
+                <button
+                  key={ride.id}
+                  className="w-full flex items-center justify-between px-4 py-4 rounded-2xl bg-white border border-gray-100 hover:border-gray-200 transition-colors"
+                >
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <MapPin className="w-4 h-4 text-gray-400" />
+                      <span className="text-sm font-medium text-navy">
+                        {ride.pickup}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2 text-sm text-gray-500">
+                      <Clock className="w-3 h-3" />
+                      <span>{ride.eta} away</span>
+                      <span className="mx-2">•</span>
+                      <span>{ride.distance}</span>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-lg font-bold text-navy">{ride.fare}</div>
+                    <ChevronRight className="w-4 h-4 text-gray-300 mt-1" />
+                  </div>
+                </button>
+              ))
+            )}
           </div>
         ) : (
           <div className="text-center py-20">
@@ -142,7 +150,7 @@ export default function Driver() {
             <div className="text-xs font-medium text-wayhome-navy/70 uppercase tracking-wider">
               Today's Earnings
             </div>
-            <div className="text-lg font-bold text-wayhome-navy">₦42,000</div>
+            <div className="text-lg font-bold text-wayhome-navy">₦0</div>
           </div>
           <ActionButton
             onClick={() => {}}

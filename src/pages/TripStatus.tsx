@@ -15,20 +15,14 @@ export default function TripStatus() {
   const location = useLocation();
   const [pinVisible, setPinVisible] = useState(false);
 
-  const driver = {
-    name: "Kunle Ogunleye",
-    rating: 4.96,
-    trips: "640+ vehicles driven",
-    vehicle: "Toyota Camry",
-    plate: "LSR-452-XY",
-    eta: "4 mins",
-    pin: "4829",
-  };
+  const profile = localStorage.getItem("wayhome_profile");
+  const driverName = profile ? JSON.parse(profile).fullName : "Driver";
+  const pin = Math.floor(1000 + Math.random() * 9000).toString();
 
   const handleConfirmHandover = () => {
     navigate("/en-route", {
-          state: { driver, destination: (location.state as TripStatusState | undefined)?.destination },
-        });
+      state: { driver: { name: driverName }, destination: location.state?.destination },
+    });
   };
 
   return (
@@ -64,17 +58,17 @@ export default function TripStatus() {
 
         <div className="flex items-center gap-3 p-4 rounded-2xl bg-white border border-gray-100 mb-6">
           <div className="w-12 h-12 rounded-full bg-navy flex items-center justify-center text-white font-bold text-lg">
-            KO
+            {driverName.split(" ").map((n: string) => n[0]).join("").toUpperCase().slice(0, 2)}
           </div>
           <div className="flex-1">
             <div className="flex items-baseline gap-2">
-              <div className="text-lg font-bold text-navy">{driver.name}</div>
+              <div className="text-lg font-bold text-navy">{driverName}</div>
               <ShieldCheck className="w-4 h-4 text-yellow-500 fill-yellow-500" />
             </div>
             <div className="text-xs text-gray-500 flex items-center gap-1">
               <Star className="w-3 h-3 fill-yellow-400 stroke-yellow-400 fill-current" />
-              <span className="font-medium">{driver.rating}</span>
-              <span className="ml-1">{driver.trips}</span>
+              <span className="font-medium">5.0</span>
+              <span className="ml-1">New driver</span>
             </div>
           </div>
           <button className="p-2 rounded-full bg-gray-100 text-gray-600">
@@ -86,7 +80,7 @@ export default function TripStatus() {
           <div className="flex items-center justify-between text-sm">
             <span className="text-gray-500">Key Handover Security PIN</span>
             <div className="flex items-center gap-1">
-              <span className="font-bold text-navy">{driver.pin}</span>
+              <span className="font-bold text-navy">{pin}</span>
               <button
                 onClick={() => setPinVisible(!pinVisible)}
                 className="p-1 text-gray-400 hover:text-navy"
@@ -106,7 +100,7 @@ export default function TripStatus() {
 
         <button
           onClick={() => navigate(-1)}
-          className="w-full py-4 rounded-2xl bg-transparent border border-gray-200 text-navy font-medium text-sm hover:bg-gray-50 transition-colors"
+          className="w-full py-3 rounded-2xl bg-transparent border border-gray-200 text-navy font-medium text-sm hover:bg-gray-50 transition-colors"
         >
           Cancel Request
         </button>

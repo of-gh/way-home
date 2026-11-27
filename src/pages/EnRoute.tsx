@@ -17,10 +17,11 @@ export default function EnRoute() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const driver = (location.state as EnRouteState | undefined)?.driver || {
-    name: "Kunle Ogunleye",
-    vehicle: "Toyota Camry",
-    plate: "LSR-452-XY",
+  const state = location.state as EnRouteState | undefined;
+  const driver = state?.driver || {
+    name: "Driver",
+    vehicle: "",
+    plate: "",
   };
 
   return (
@@ -52,11 +53,11 @@ export default function EnRoute() {
             <span className="text-sm font-medium text-navy">EN ROUTE HOME</span>
           </div>
           <div className="w-16 h-8 rounded-full bg-wayhome-yellow flex items-center justify-center text-wayhome-navy text-xs font-bold">
-            11.4 km
+            -- km
           </div>
         </div>
 
-        <div className="text-2xl font-bold text-navy mb-6">18 mins to destination</div>
+        <div className="text-2xl font-bold text-navy mb-6">-- mins to destination</div>
 
         <div className="p-4 rounded-2xl bg-gray-100 border border-gray-100 mb-4">
           <div className="flex items-center gap-3 text-sm text-gray-600 mb-2">
@@ -64,31 +65,31 @@ export default function EnRoute() {
             <span>Started from</span>
           </div>
           <div className="text-sm font-medium text-navy">
-            Admiralty Way Lounge, Victoria Island
+            Your car location
           </div>
         </div>
 
         <div className="p-4 rounded-2xl bg-white border border-gray-100 mb-6">
           <div className="flex items-center gap-3 text-sm text-gray-600 mb-2">
             <div className="w-2 h-2 rounded-full bg-wayhome-yellow" />
-            <span>Driving your {driver.vehicle} ({driver.plate}) to</span>
+            <span>Driving your {driver.vehicle || "car"} ({driver.plate || ""}) to</span>
           </div>
           <div className="text-sm font-medium text-navy">
-            Home — Block 4, Lekki Phase 1
+            {state?.destination || "Your destination"}
           </div>
         </div>
 
         <div className="flex gap-3">
           <button
             onClick={() => {}}
-            className="flex-1 py-4 rounded-2xl bg-gray-100 border border-gray-200 flex items-center justify-center gap-2 text-sm text-gray-600 font-medium hover:bg-gray-200 transition-colors"
+            className="flex-1 py-3 rounded-2xl bg-gray-100 border border-gray-200 flex items-center justify-center gap-2 text-sm text-gray-600 font-medium hover:bg-gray-200 transition-colors"
           >
             <Share2 className="w-4 h-4" />
             <span>Share Trip</span>
           </button>
           <button
             onClick={() => {}}
-            className="flex-1 py-4 rounded-2xl bg-white border border-gray-200 flex items-center justify-center gap-2 text-sm text-gray-600 font-medium hover:bg-gray-50 transition-colors"
+            className="flex-1 py-3 rounded-2xl bg-white border border-gray-200 flex items-center justify-center gap-2 text-sm text-gray-600 font-medium hover:bg-gray-50 transition-colors"
           >
             <ShieldAlert className="w-4 h-4 text-red-500" />
             <span>Safety SOS</span>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Mail, Phone, Lock, ArrowRight } from "lucide-react";
+import { Mail, Phone, Lock, ArrowRight, Car } from "lucide-react";
 import { ActionButton } from "@/components/action-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -24,6 +24,7 @@ export default function DriverAuth() {
   const handleSignup = () => {
     if (!email.trim() || !phone.trim()) return;
     window.open(APPLY_URL, "_blank");
+    navigate("/profile-setup", { state: { isGuest: false, role: "driver" } });
   };
 
   return (
@@ -37,7 +38,7 @@ export default function DriverAuth() {
         </button>
         <div className="flex items-center gap-2">
           <div className="w-10 h-10 rounded-2xl bg-wayhome-yellow flex items-center justify-center">
-            <CarIcon className="w-6 h-6 text-wayhome-navy" />
+            <Car className="w-6 h-6 text-wayhome-navy" />
           </div>
           <span className="text-2xl font-bold text-navy tracking-tight">WayHome</span>
         </div>
@@ -107,7 +108,10 @@ export default function DriverAuth() {
                 <p className="text-xs text-gray-500">
                   We'll send your application to our partner site for review
                 </p>
-                <ActionButton onClick={handleSignup} disabled={!email.trim() || !phone.trim()}>
+                <ActionButton
+                  onClick={handleSignup}
+                  disabled={!email.trim() || !phone.trim()}
+                >
                   Apply as a Driver
                 </ActionButton>
                 <div className="text-xs text-gray-500 text-center">
@@ -119,24 +123,5 @@ export default function DriverAuth() {
         </div>
       </div>
     </div>
-  );
-}
-
-function CarIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-      />
-    </svg>
   );
 }

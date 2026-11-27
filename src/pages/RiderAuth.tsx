@@ -10,9 +10,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 export default function RiderAuth() {
   const navigate = useNavigate();
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
 
   const handleGuestBooking = () => {
-    navigate("/rider");
+    navigate("/profile-setup", { state: { isGuest: true } });
   };
 
   const handleLogin = () => {
@@ -22,9 +23,9 @@ export default function RiderAuth() {
   };
 
   const handleSignup = () => {
-    if (!phone.trim()) return;
+    if (!phone.trim() || !email.trim()) return;
     localStorage.setItem("wayhome_rider_token", phone);
-    navigate("/rider");
+    navigate("/profile-setup", { state: { isGuest: false } });
   };
 
   return (
@@ -133,6 +134,8 @@ export default function RiderAuth() {
                     <Label className="text-sm font-medium text-navy">Email Address</Label>
                     <Input
                       placeholder="you@example.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
                       className="pl-10"
                     />
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -140,7 +143,10 @@ export default function RiderAuth() {
                   <p className="text-xs text-gray-500">
                     We'll send a verification code to your phone
                   </p>
-                  <ActionButton onClick={handleSignup} disabled={!phone.trim()}>
+                  <ActionButton
+                    onClick={handleSignup}
+                    disabled={!phone.trim() || !email.trim()}
+                  >
                     Create Account
                   </ActionButton>
                 </TabsContent>

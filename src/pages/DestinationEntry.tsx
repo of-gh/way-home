@@ -1,38 +1,33 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Home, Clock, MapPin } from "lucide-react";
+import { useNavigate, useLocation } from "react-router-dom";
+
+interface DestinationEntryState {
+  destination?: string;
+}
 import { Header } from "@/components/header";
 import { DestinationSearch } from "@/components/destination-search";
 import { SavedDestinations } from "@/components/saved-destinations";
 import { ActionButton } from "@/components/action-button";
 
-const SAVED_DESTINATIONS = [
-  {
-    id: "1",
-    name: "Home",
-    address: "Block 4, Admiralty Way, Lekki Phase 1",
-    icon: Home,
-  },
-  {
-    id: "2",
-    name: "Bourdillon Road",
-    address: "Old Ikoyi, Lagos",
-    icon: Clock,
-  },
-  {
-    id: "3",
-    name: "Isaac John Street",
-    address: "Ikeja GRA, Mainland",
-    icon: MapPin,
-  },
-];
+interface DestinationEntryState {
+  destination?: string;
+}
 
 export default function DestinationEntry() {
   const navigate = useNavigate();
-  const [destination, setDestination] = useState("");
+  const location = useLocation();
+  const [destination, setDestination] = useState(
+    ((location.state as DestinationEntryState | undefined)?.destination) || ""
+  );
 
-  const handleSelectDestination = (item: (typeof SAVED_DESTINATIONS)[number]) => {
+  const savedDestinations = JSON.parse(
+    localStorage.getItem("wayhome_saved_destinations") || "[]"
+  );
+
+  const handleSelectDestination = (item: { id: string; name: string; address: string }) => {
     setDestination(item.address);
+    const updated = [...savedDestinations, item];
+    localStorage.setItem("wayhome_saved_destinations", JSON.stringify(updated));
     navigate("/driver-selection", { state: { destination: item.address } });
   };
 
@@ -83,7 +78,7 @@ export default function DestinationEntry() {
           <div className="flex-1">
             <div className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Destination</div>
             <div className="text-sm font-medium text-navy">
-              Home — Block 4, Lekki Phase 1
+              {destination || "Enter destination address"}
             </div>
           </div>
         </div>
@@ -95,7 +90,7 @@ export default function DestinationEntry() {
 
         <div className="mt-6">
           <SavedDestinations
-            items={SAVED_DESTINATIONS}
+            items={savedDestinations}
             onSelect={handleSelectDestination}
           />
         </div>
