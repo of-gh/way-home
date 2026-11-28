@@ -11,12 +11,14 @@ interface MapProps {
   destination?: { lat: number; lng: number; address: string };
   onDestinationSelect?: (lat: number, lng: number, address: string) => void;
   className?: string;
+  mapRef?: React.Ref<any>;
 }
 
 export function MapView({
   destination,
   onDestinationSelect,
   className = "w-full h-full",
+  mapRef,
 }: MapProps) {
   const [mapCenter, setMapCenter] = useState<[number, number]>([
     LAGOS_CENTER.lat,
@@ -38,6 +40,7 @@ export function MapView({
             }
           },
         } as MapContainerAny)}
+        ref={mapRef}
       >
         <TileLayer
           {...({
