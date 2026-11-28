@@ -162,16 +162,18 @@ export default function ProfileSetup() {
                     >
                       Book a Driver
                     </button>
-                    <button
-                      onClick={() => setRole("driver")}
-                      className={`px-4 py-3 rounded-2xl border transition-all text-sm font-medium ${
-                        role === "driver"
-                          ? "bg-wayhome-yellow text-wayhome-navy border-wayhome-yellow"
-                          : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50"
-                      }`}
-                    >
-                      Drive for WayHome
-                    </button>
+                    {!state.isGuest && (
+                      <button
+                        onClick={() => setRole("driver")}
+                        className={`px-4 py-3 rounded-2xl border transition-all text-sm font-medium ${
+                          role === "driver"
+                            ? "bg-wayhome-yellow text-wayhome-navy border-wayhome-yellow"
+                            : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50"
+                        }`}
+                      >
+                        Drive for WayHome
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>

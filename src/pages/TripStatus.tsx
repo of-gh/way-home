@@ -4,6 +4,7 @@ import { Header } from "@/components/header";
 import { Phone, ShieldCheck, Star } from "lucide-react";
 import { ActionButton } from "@/components/action-button";
 import { Button } from "@/components/ui/button";
+import { getProfile, getPlateNumber } from "@/lib/profile";
 
 interface TripStatusState {
   driverId?: string;
@@ -15,8 +16,8 @@ export default function TripStatus() {
   const location = useLocation();
   const [pinVisible, setPinVisible] = useState(false);
 
-  const profile = localStorage.getItem("wayhome_profile");
-  const driverName = profile ? JSON.parse(profile).fullName : "Driver";
+  const profile = getProfile();
+  const driverName = profile?.fullName || "Driver";
   const pin = Math.floor(1000 + Math.random() * 9000).toString();
 
   const handleConfirmHandover = () => {
@@ -27,7 +28,7 @@ export default function TripStatus() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header plateNumber="LSR-452-XY" />
+      <Header plateNumber={getPlateNumber()} />
 
       <div className="relative h-[55vh]">
         <div className="absolute inset-0 bg-gray-200 opacity-50" />

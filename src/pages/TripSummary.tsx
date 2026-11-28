@@ -4,6 +4,7 @@ import { Header } from "@/components/header";
 import { RatingStars } from "@/components/rating-stars";
 import { ActionButton } from "@/components/action-button";
 import { Button } from "@/components/ui/button";
+import { getProfile, getPlateNumber } from "@/lib/profile";
 
 interface TripSummaryState {
   fare?: number;
@@ -15,11 +16,10 @@ export default function TripSummary() {
   const state = location.state as TripSummaryState | undefined;
   const [rating, setRating] = useState(0);
 
-  const profile = localStorage.getItem("wayhome_profile");
-  const parsedProfile = profile ? JSON.parse(profile) : null;
-  const driverName = parsedProfile?.fullName || "Driver";
-  const vehicle = parsedProfile?.vehicle?.makeModel || "Car";
-  const plate = parsedProfile?.vehicle?.plateNumber || "";
+  const profile = getProfile();
+  const driverName = profile?.fullName || "Driver";
+  const vehicle = profile?.vehicle?.makeModel || "Car";
+  const plate = profile?.vehicle?.plateNumber || "";
 
   const handleDone = () => {
     navigate("/");
@@ -27,7 +27,7 @@ export default function TripSummary() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header plateNumber="LSR-452-XY" />
+      <Header plateNumber={getPlateNumber()} />
 
       <div className="relative h-[55vh]">
         <div className="absolute inset-0 bg-gray-200 opacity-50" />

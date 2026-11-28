@@ -1,13 +1,10 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-
-interface DestinationEntryState {
-  destination?: string;
-}
 import { Header } from "@/components/header";
 import { DestinationSearch } from "@/components/destination-search";
 import { SavedDestinations } from "@/components/saved-destinations";
 import { ActionButton } from "@/components/action-button";
+import { getPlateNumber } from "@/lib/profile";
 
 interface DestinationEntryState {
   destination?: string;
@@ -38,7 +35,7 @@ export default function DestinationEntry() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header plateNumber="LSR-452-XY" />
+      <Header plateNumber={getPlateNumber()} />
 
       <div className="relative h-[60vh]">
         <div className="absolute inset-0 bg-gray-200 opacity-50" />

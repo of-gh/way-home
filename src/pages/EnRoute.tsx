@@ -3,6 +3,7 @@ import { Header } from "@/components/header";
 import { Share2, ShieldAlert } from "lucide-react";
 import { ActionButton } from "@/components/action-button";
 import { Button } from "@/components/ui/button";
+import { getProfile, getPlateNumber } from "@/lib/profile";
 
 interface EnRouteState {
   driver?: {
@@ -18,15 +19,16 @@ export default function EnRoute() {
   const location = useLocation();
 
   const state = location.state as EnRouteState | undefined;
+  const profile = getProfile();
   const driver = state?.driver || {
-    name: "Driver",
-    vehicle: "",
-    plate: "",
+    name: profile?.fullName || "Driver",
+    vehicle: profile?.vehicle?.makeModel || "",
+    plate: profile?.vehicle?.plateNumber || "",
   };
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header plateNumber="LSR-452-XY" />
+      <Header plateNumber={getPlateNumber()} />
 
       <div className="relative h-[60vh]">
         <div className="absolute inset-0 bg-gray-200 opacity-50" />

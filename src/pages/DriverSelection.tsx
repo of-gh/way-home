@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { Header } from "@/components/header";
 import { DriverCard } from "@/components/driver-card";
 import { ActionButton } from "@/components/action-button";
+import { getPlateNumber } from "@/lib/profile";
 
 interface DriverSelectionState {
   destination?: string;
@@ -37,7 +38,7 @@ export default function DriverSelection() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header plateNumber="LSR-452-XY" />
+      <Header plateNumber={getPlateNumber()} />
 
       <div className="relative h-[55vh]">
         <div className="absolute inset-0 bg-gray-200 opacity-50" />
