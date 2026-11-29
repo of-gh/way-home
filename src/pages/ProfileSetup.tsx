@@ -66,6 +66,48 @@ export default function ProfileSetup() {
   const handleNext = async () => {
     if (!canProceed()) return;
 
+    // Drivers skip the vehicle section and go straight to driver auth
+    if (step === 1 && role === "driver") {
+      setIsSaving(true);
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+
+        if (session) {
+          const { error } = await supabase.from("profiles").upsert({
+            id: session.user.id,
+            full_name: fullName,
+            phone,
+            role,
+            plate_number: null,
+            is_verified: false,
+          });
+
+          if (error) throw error;
+        }
+
+        localStorage.setItem(
+          "wayhome_profile",
+          JSON.stringify({
+            fullName,
+            phone,
+            role,
+            vehicle: null,
+          })
+        );
+
+        navigate("/driver-auth");
+      } catch (error: any) {
+        toast({
+          title: "Error",
+          description: error.message || "Failed to save profile",
+          variant: "destructive",
+        });
+      } finally {
+        setIsSaving(false);
+      }
+      return;
+    }
+
     if (step === 1) {
       setStep(2);
       return;
