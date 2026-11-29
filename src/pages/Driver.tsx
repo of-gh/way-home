@@ -20,8 +20,9 @@ export default function Driver() {
 
   useEffect(() => {
     const token = localStorage.getItem("wayhome_driver_token");
+    const driverCode = localStorage.getItem("wayhome_driver_code");
     const profile = localStorage.getItem("wayhome_profile");
-    if (!token || !profile) {
+    if (!token || !driverCode || !profile) {
       navigate("/driver-auth");
       return;
     }
@@ -32,8 +33,9 @@ export default function Driver() {
   }, [navigate]);
 
   const token = localStorage.getItem("wayhome_driver_token");
+  const driverCode = localStorage.getItem("wayhome_driver_code");
   const profile = localStorage.getItem("wayhome_profile");
-  if (!token || !profile) return null;
+  if (!token || !driverCode || !profile) return null;
 
   const p = JSON.parse(profile);
   const driverInitials = p.fullName

@@ -1,23 +1,34 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Mail, Phone, Lock, ArrowRight, Car } from "lucide-react";
+import { Mail, Phone, Lock, ArrowRight, Car, KeyRound } from "lucide-react";
 import { ActionButton } from "@/components/action-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useToast } from "@/components/ui/use-toast";
 
 const APPLY_URL = "https://wayhome.example.com/driver-apply";
 
 export default function DriverAuth() {
   const navigate = useNavigate();
+  const { toast } = useToast();
   const [driverId, setDriverId] = useState("");
+  const [driverCode, setDriverCode] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
 
   const handleLogin = () => {
-    if (!driverId.trim()) return;
+    if (!driverId.trim() || !driverCode.trim()) {
+      toast({
+        title: "Driver ID and code required",
+        description: "Enter both your Driver ID and access code",
+        variant: "destructive",
+      });
+      return;
+    }
     localStorage.setItem("wayhome_driver_token", driverId);
+    localStorage.setItem("wayhome_driver_code", driverCode);
     navigate("/driver");
   };
 
@@ -78,10 +89,24 @@ export default function DriverAuth() {
                   />
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                 </div>
+                <div className="space-y-2">
+                  <Label className="text-sm font-medium text-navy">Access Code</Label>
+                  <Input
+                    placeholder="Enter your driver access code"
+                    value={driverCode}
+                    onChange={(e) => setDriverCode(e.target.value)}
+                    className="pl-10"
+                  />
+                  <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                </div>
                 <p className="text-xs text-gray-500">
-                  Enter your Driver ID to access the driver dashboard
+                  Both your Driver ID and access code are required to enter the
+                  driver dashboard.
                 </p>
-                <ActionButton onClick={handleLogin} disabled={!driverId.trim()}>
+                <ActionButton
+                  onClick={handleLogin}
+                  disabled={!driverId.trim() || !driverCode.trim()}
+                >
                   Sign In to Dashboard
                 </ActionButton>
               </TabsContent>

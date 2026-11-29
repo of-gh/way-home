@@ -53,7 +53,7 @@ export function DestinationSearch({
     setIsLoading(true);
     try {
       const response = await fetch(
-        `https://api.photon.komoot.io/v1/search?q=${encodeURIComponent(query)}&limit=5`
+        `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5`
       );
       const data = await response.json();
       setSuggestions(data.features || []);
