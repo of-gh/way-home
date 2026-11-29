@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowRight, Car, UserRound, ShieldCheck, Phone } from "lucide-react";
 import { ActionButton } from "@/components/action-button";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/logo";
 
 interface RoleCardProps {
   title: string;
@@ -50,10 +51,7 @@ export default function Landing() {
     <div className="min-h-screen bg-gray-50 flex flex-col">
       <nav className="w-full px-6 py-6 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-10 h-10 rounded-2xl bg-wayhome-yellow flex items-center justify-center">
-            <Car className="w-6 h-6 text-wayhome-navy" />
-          </div>
-          <span className="text-2xl font-bold text-navy tracking-tight">WayHome</span>
+          <Logo size={32} />
         </div>
         <Button
           variant="outline"
@@ -66,8 +64,8 @@ export default function Landing() {
       <div className="flex-1 flex flex-col items-center justify-center px-6">
         <div className="max-w-md w-full text-center space-y-8">
           <div className="space-y-4">
-            <div className="w-16 h-16 rounded-3xl bg-navy flex items-center justify-center text-white text-3xl mb-4">
-              WH
+            <div className="mb-4">
+              <Logo variant="icon" size={48} />
             </div>
             <h1 className="text-3xl font-bold text-navy tracking-tight">
               Get home safely.

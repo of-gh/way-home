@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { MapPin, Clock, ChevronRight, Car } from "lucide-react";
+import { MapPin, Clock, ChevronRight } from "lucide-react";
 import { ActionButton } from "@/components/action-button";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/logo";
 
 interface AvailableRide {
   id: string;
@@ -49,10 +50,7 @@ export default function Driver() {
     <div className="min-h-screen bg-gray-50">
       <nav className="w-full px-6 py-6 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-10 h-10 rounded-2xl bg-wayhome-yellow flex items-center justify-center">
-            <Car className="w-6 h-6 text-wayhome-navy" />
-          </div>
-          <span className="text-2xl font-bold text-navy tracking-tight">WayHome</span>
+          <Logo size={32} />
         </div>
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-full bg-navy flex items-center justify-center text-white text-sm font-medium">

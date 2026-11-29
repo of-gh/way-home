@@ -3,11 +3,12 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { ArrowRight, Car, User, Phone, MapPin } from "lucide-react";
+import { ArrowRight, User, Phone, MapPin } from "lucide-react";
 import { ActionButton } from "@/components/action-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Logo } from "@/components/logo";
 import { useToast } from "@/components/ui/use-toast";
 
 type Role = "owner" | "driver";
@@ -173,18 +174,15 @@ export default function ProfileSetup() {
           <ArrowRight className="w-4 h-4 rotate-180" />
         </button>
         <div className="flex items-center gap-2">
-          <div className="w-10 h-10 rounded-2xl bg-wayhome-yellow flex items-center justify-center">
-            <Car className="w-6 h-6 text-wayhome-navy" />
-          </div>
-          <span className="text-2xl font-bold text-navy tracking-tight">WayHome</span>
+          <Logo size={32} />
         </div>
       </nav>
 
       <div className="flex-1 flex items-center justify-center px-6">
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
-            <div className="w-12 h-12 rounded-3xl bg-navy flex items-center justify-center text-white text-2xl font-bold mb-4">
-              WH
+            <div className="mb-4 flex justify-center">
+              <Logo variant="icon" size={48} />
             </div>
             <h2 className="text-2xl font-bold text-navy">
               {step === 1 ? "Tell us about yourself" : "Your vehicle"}
