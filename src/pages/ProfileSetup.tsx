@@ -1,34 +1,56 @@
-import { useState } from "react";
+"use client";
+
+import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
 import { ArrowRight, Car, User, Phone, MapPin } from "lucide-react";
 import { ActionButton } from "@/components/action-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useToast } from "@/components/ui/use-toast";
 
 type Role = "owner" | "driver";
 
 interface ProfileSetupState {
   isGuest?: boolean;
   role?: Role;
+  isNewUser?: boolean;
+  phone?: string;
+  email?: string;
+  fullName?: string;
+  plateNumber?: string;
 }
 
 export default function ProfileSetup() {
   const navigate = useNavigate();
   const location = useLocation();
   const state = (location.state as ProfileSetupState | undefined) || {};
+  const { toast } = useToast();
 
   const [step, setStep] = useState(1);
-  const [fullName, setFullName] = useState("");
-  const [phone, setPhone] = useState("");
+  const [fullName, setFullName] = useState(state.fullName || "");
+  const [phone, setPhone] = useState(state.phone || "");
   const [role, setRole] = useState<Role>(state.role || "owner");
-  const [plateNumber, setPlateNumber] = useState("");
+  const [plateNumber, setPlateNumber] = useState(state.plateNumber || "");
   const [makeModel, setMakeModel] = useState("");
   const [transmission, setTransmission] = useState<"automatic" | "manual">(
     "automatic"
   );
+  const [isSaving, setIsSaving] = useState(false);
 
   const isOwner = role === "owner";
+  const isGuest = state.isGuest === true;
+  const isNewUser = state.isNewUser === true;
+
+  useEffect(() => {
+    // If coming from RiderAuth signup, pre-fill fields
+    if (isNewUser) {
+      setFullName(state.fullName || "");
+      setPhone(state.phone || "");
+      setPlateNumber(state.plateNumber || "");
+    }
+  }, [isNewUser, state.fullName, state.phone, state.plateNumber]);
 
   const handleBack = () => {
     if (step > 1) setStep(step - 1);
@@ -41,30 +63,61 @@ export default function ProfileSetup() {
     return true;
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (!canProceed()) return;
+
     if (step === 1) {
       setStep(2);
       return;
     }
-    // Persist profile + vehicle locally
-    localStorage.setItem(
-      "wayhome_profile",
-      JSON.stringify({
-        fullName,
-        phone,
-        role,
-        vehicle: isOwner
-          ? { plateNumber, makeModel, transmission }
-          : null,
-      })
-    );
-    if (role === "driver") {
-      localStorage.setItem("wayhome_driver_token", phone);
-      navigate("/driver");
-    } else {
-      localStorage.setItem("wayhome_rider_token", phone);
-      navigate("/rider");
+
+    // Save profile to database
+    setIsSaving(true);
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+
+      if (session) {
+        // Save to Supabase profiles table
+        const { error } = await supabase.from("profiles").upsert({
+          id: session.user.id,
+          full_name: fullName,
+          phone,
+          role,
+          plate_number: isOwner ? plateNumber : null,
+          is_verified: false,
+        });
+
+        if (error) throw error;
+      }
+
+      // Also save locally for immediate use
+      localStorage.setItem(
+        "wayhome_profile",
+        JSON.stringify({
+          fullName,
+          phone,
+          role,
+          vehicle: isOwner
+            ? { plateNumber, makeModel, transmission }
+            : null,
+        })
+      );
+
+      if (role === "driver") {
+        localStorage.setItem("wayhome_driver_token", phone);
+        navigate("/driver");
+      } else {
+        localStorage.setItem("wayhome_rider_token", phone);
+        navigate("/rider");
+      }
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to save profile",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -162,7 +215,7 @@ export default function ProfileSetup() {
                     >
                       Book a Driver
                     </button>
-                    {!state.isGuest && (
+                    {!isGuest && (
                       <button
                         onClick={() => setRole("driver")}
                         className={`px-4 py-3 rounded-2xl border transition-all text-sm font-medium ${
@@ -237,7 +290,7 @@ export default function ProfileSetup() {
                   Back
                 </Button>
               )}
-              <ActionButton onClick={handleNext} disabled={!canProceed()}>
+              <ActionButton onClick={handleNext} disabled={!canProceed()} isLoading={isSaving}>
                 {step === 1 ? "Continue" : "Finish Setup"}
               </ActionButton>
             </div>
