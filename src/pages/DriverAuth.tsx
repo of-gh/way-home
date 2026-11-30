@@ -57,7 +57,7 @@ export default function DriverAuth() {
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
             <div className="mb-4 flex justify-center">
-              <Logo variant="icon" size={48} />
+              <Logo size={56} />
             </div>
             <h2 className="text-2xl font-bold text-navy">Driver Account</h2>
             <p className="text-sm text-gray-500 mt-2">
@@ -65,7 +65,7 @@ export default function DriverAuth() {
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl shadow-xl p-6">
+          <div className="bg-white bg-dot-pattern rounded-3xl shadow-xl p-6">
             <Tabs defaultValue="login" className="w-full">
               <TabsList className="grid w-full grid-cols-2">
                 <TabsTrigger value="login" className="w-full py-3 text-sm font-medium">

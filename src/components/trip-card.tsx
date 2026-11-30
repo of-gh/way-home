@@ -24,7 +24,7 @@ export function TripCard({
           <span>Destination</span>
         </button>
       )}
-      <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-yellow-50 border border-yellow-100">
+      <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-yellow-50 bg-dot-pattern border border-yellow-100">
         <div className="w-10 h-10 rounded-full bg-wayhome-yellow flex items-center justify-center">
           <Icon className="w-5 h-5 text-wayhome-navy" />
         </div>

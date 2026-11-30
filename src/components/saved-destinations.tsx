@@ -41,7 +41,7 @@ export function SavedDestinations({
           <button
             key={item.id}
             onClick={() => onSelect(item)}
-            className="w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white border border-gray-100 hover:border-gray-200 transition-colors"
+            className="w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white bg-dot-pattern border border-gray-100 hover:border-gray-200 transition-colors"
           >
             <div className="w-7 h-7 rounded-xl bg-gray-100 flex items-center justify-center text-gray-600">
               <Icon className="w-3.5 h-3.5" />

@@ -11,8 +11,8 @@ export function Header({ plateNumber = "LSR-452-XY" }: HeaderProps) {
       <button className="p-2 rounded-full bg-white/80 backdrop-blur border border-gray-200">
         <Menu className="w-5 h-5 text-navy" />
       </button>
-      <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-gray-200 shadow-sm">
-        <Logo variant="icon" size={20} />
+      <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white bg-dot-pattern border border-gray-200 shadow-sm">
+        <Logo size={24} />
         <span className="text-sm font-semibold text-navy">{plateNumber}</span>
       </div>
     </header>

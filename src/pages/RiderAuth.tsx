@@ -183,7 +183,7 @@ export default function RiderAuth() {
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
             <div className="mb-4 flex justify-center">
-              <Logo variant="icon" size={48} />
+              <Logo size={56} />
             </div>
             <h2 className="text-2xl font-bold text-navy">Book a Driver</h2>
             <p className="text-sm text-gray-500 mt-2">
@@ -191,7 +191,7 @@ export default function RiderAuth() {
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl shadow-xl p-6 space-y-6">
+          <div className="bg-white bg-dot-pattern rounded-3xl shadow-xl p-6 space-y-6">
             {/* Section 1: Login */}
             <div className="space-y-3">
               <div className="flex items-center gap-2">

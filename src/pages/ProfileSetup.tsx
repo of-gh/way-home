@@ -182,7 +182,7 @@ export default function ProfileSetup() {
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
             <div className="mb-4 flex justify-center">
-              <Logo variant="icon" size={48} />
+              <Logo size={56} />
             </div>
             <h2 className="text-2xl font-bold text-navy">
               {step === 1 ? "Tell us about yourself" : "Your vehicle"}
@@ -194,7 +194,7 @@ export default function ProfileSetup() {
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl shadow-xl p-6">
+          <div className="bg-white bg-dot-pattern rounded-3xl shadow-xl p-6">
             <div className="flex items-center gap-2 mb-6">
               <div
                 className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${

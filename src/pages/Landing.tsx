@@ -22,7 +22,7 @@ function RoleCard({
   return (
     <button
       onClick={onSelect}
-      className={`w-full flex flex-col items-center justify-center gap-4 px-6 py-8 rounded-3xl border-2 transition-all hover:shadow-xl ${
+      className={`w-full flex flex-col items-center justify-center gap-4 px-6 py-8 rounded-3xl border-2 bg-dot-pattern transition-all hover:shadow-xl ${
         accent === "yellow"
           ? "border-wayhome-yellow bg-yellow-50 hover:bg-wayhome-yellow/50"
           : "border-gray-200 bg-white hover:border-gray-300"
@@ -65,7 +65,7 @@ export default function Landing() {
         <div className="max-w-md w-full text-center space-y-8">
           <div className="space-y-4">
             <div className="mb-4">
-              <Logo variant="icon" size={48} />
+              <Logo size={56} />
             </div>
             <h1 className="text-3xl font-bold text-navy tracking-tight">
               Get home safely.

@@ -25,7 +25,7 @@ export function DriverCard({
   return (
     <button
       onClick={onSelect}
-      className={`flex flex-col gap-3 p-4 rounded-3xl border transition-all ${
+      className={`flex flex-col gap-3 p-4 rounded-3xl border bg-dot-pattern transition-all ${
         featured
           ? "border-wayhome-yellow bg-yellow-50 shadow-lg"
           : "border-gray-200 bg-white hover:border-gray-300"

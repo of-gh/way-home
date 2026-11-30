@@ -126,7 +126,7 @@ export default function DestinationEntry() {
                 />
               </svg>
             </button>
-            <Logo variant="icon" size={24} className="shrink-0" />
+            <Logo size={28} className="shrink-0" />
             <div className="flex-1">
               <div className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
                 Destination
