@@ -5,6 +5,7 @@ import { DestinationSearch } from "@/components/destination-search";
 import { SavedDestinations } from "@/components/saved-destinations";
 import { ActionButton } from "@/components/action-button";
 import { MapView } from "@/components/map";
+import { Logo } from "@/components/logo";
 import { getPlateNumber } from "@/lib/profile";
 import {
   getFareEstimateForDestination,
@@ -125,6 +126,7 @@ export default function DestinationEntry() {
                 />
               </svg>
             </button>
+            <Logo variant="icon" size={24} className="shrink-0" />
             <div className="flex-1">
               <div className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
                 Destination

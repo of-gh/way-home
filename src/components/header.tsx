@@ -1,4 +1,5 @@
 import { Menu } from "lucide-react";
+import { Logo } from "@/components/logo";
 
 interface HeaderProps {
   plateNumber?: string;
@@ -11,7 +12,7 @@ export function Header({ plateNumber = "LSR-452-XY" }: HeaderProps) {
         <Menu className="w-5 h-5 text-navy" />
       </button>
       <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-gray-200 shadow-sm">
-        <span className="text-[10px] font-medium text-gray-500 uppercase tracking-wider">car</span>
+        <Logo variant="icon" size={20} />
         <span className="text-sm font-semibold text-navy">{plateNumber}</span>
       </div>
     </header>
