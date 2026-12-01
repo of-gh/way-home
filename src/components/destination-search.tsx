@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Search, ChevronRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
 
 interface DestinationSearchProps {
   value: string;
@@ -115,7 +117,6 @@ export function DestinationSearch({
       });
 
       // Add new marker with popup
-      const L = require("leaflet");
       const marker = L.marker(leafletCoords, {
         isDestinationMarker: true,
       }).addTo(map);
