@@ -94,12 +94,20 @@ export function MapView({
     LAGOS_CENTER.lat,
     LAGOS_CENTER.lng,
   ]);
+  const mapInstanceRef = useRef<any>(null);
 
   // Keep the latest callback in a ref so route fetches always call the current one.
   const onSelectRef = useRef(onDestinationSelect);
   useEffect(() => {
     onSelectRef.current = onDestinationSelect;
   }, [onDestinationSelect]);
+
+  // Invalidate map size after mount to ensure proper rendering
+  useEffect(() => {
+    if (mapInstanceRef.current) {
+      mapInstanceRef.current.invalidateSize();
+    }
+  }, []);
 
   // Abort controller for the in-flight OSRM request.
   const routeAbortRef = useRef<AbortController | null>(null);
@@ -119,26 +127,34 @@ export function MapView({
       setMapCenter([VICTORIA_ISLAND_LAGOS.lat, VICTORIA_ISLAND_LAGOS.lng]);
     };
 
+    const getCoords = async (url: string): Promise<[number, number] | null> => {
+      const response = await fetch(url, { signal: controller.signal });
+      if (!response.ok) return null;
+      const data = await response.json();
+      const lat = parseFloat(data.latitude);
+      const lng = parseFloat(data.longitude);
+      if (cancelled) return null;
+      if (isNaN(lat) || isNaN(lng)) return null;
+      return [lat, lng];
+    };
+
     (async () => {
+      let coords: [number, number] | null = null;
       try {
-        const response = await fetch("https://ipapi.co/json/", {
-          signal: controller.signal,
-        });
-        if (!response.ok) throw new Error("IP lookup failed");
-        const data = await response.json();
-        const lat = parseFloat(data.latitude);
-        const lng = parseFloat(data.longitude);
-        if (cancelled) return;
-        if (!isNaN(lat) && !isNaN(lng)) {
-          setPickup([lat, lng]);
-          setMapCenter([lat, lng]);
-        } else {
-          useFallback();
-        }
+        coords = await getCoords("https://ipwho.is/");
       } catch {
+        try {
+          coords = await getCoords("https://ipapi.co/json/");
+        } catch {
+          coords = null;
+        }
+      }
+      if (cancelled) return;
+      if (coords) {
+        setPickup([coords[0], coords[1]]);
+        setMapCenter([coords[0], coords[1]]);
+      } else {
         useFallback();
-      } finally {
-        clearTimeout(timeout);
       }
     })();
 
@@ -242,9 +258,11 @@ export function MapView({
         {...({
           center: mapCenter,
           zoom: 13,
+          dragging: true,
+          scrollWheelZoom: true,
           style: { height: "100%", width: "100%" },
         } as MapContainerAny)}
-        ref={mapRef}
+        ref={mapInstanceRef}
       >
         <MapCenterUpdater center={mapCenter} />
         <MapClickHandler onClick={handleMapClick} />

@@ -140,15 +140,17 @@ export default function DestinationEntry() {
       </div>
 
       {/* Header on top of map */}
-      <div className="relative z-10">
-        <Header plateNumber={getPlateNumber()} />
+      <div className="relative z-10 pointer-events-none">
+        <div className="px-4 pt-4">
+          <Header plateNumber={getPlateNumber()} />
+        </div>
       </div>
 
       {/* Destination card overlaying on map */}
-      <div className="relative z-10 min-h-screen flex flex-col">
+      <div className="relative z-10 min-h-screen flex flex-col pointer-events-none">
         <div className="flex-1" />
 
-        <div className="bg-white rounded-t-3xl shadow-xl p-6 max-w-md mx-auto mb-6">
+        <div className="bg-white rounded-t-3xl shadow-xl p-6 max-w-md mx-auto mb-6 pointer-events-auto">
           <div className="flex items-center gap-2 mb-6">
             <button
               onClick={() => navigate(-1)}
