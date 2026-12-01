@@ -1,14 +1,12 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Search, ChevronRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import L from "leaflet";
-import "leaflet/dist/leaflet.css";
 
 interface DestinationSearchProps {
   value: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   placeholder?: string;
-  mapRef?: React.Ref<any>;
+  onDestinationSelect?: (lat: number, lng: number, address: string) => void;
 }
 
 interface PhotonFeature {
@@ -25,7 +23,7 @@ export function DestinationSearch({
   value,
   onChange,
   placeholder = "Enter destination address",
-  mapRef,
+  onDestinationSelect,
 }: DestinationSearchProps) {
   const [suggestions, setSuggestions] = useState<PhotonFeature[]>([]);
   const [isOpen, setIsOpen] = useState(false);
@@ -100,28 +98,12 @@ export function DestinationSearch({
     setIsOpen(false);
     setSuggestions([]);
 
-    // Convert Photon [lon, lat] to Leaflet [lat, lon]
+    // Convert Photon [lon, lat] to Leaflet [lat, lng]
     const [lon, lat] = feature.geometry.coordinates;
     const leafletCoords: [number, number] = [lat, lon];
 
-    // Place or move marker and pan/zoom map
-    if (mapRef && (mapRef as any).current) {
-      const map = (mapRef as any).current;
-      map.setView(leafletCoords, 15);
-
-      // Remove existing destination marker if any
-      map.eachLayer((layer: any) => {
-        if (layer.options && layer.options.isDestinationMarker) {
-          map.removeLayer(layer);
-        }
-      });
-
-      // Add new marker with popup
-      const marker = L.marker(leafletCoords, {
-        isDestinationMarker: true,
-      }).addTo(map);
-      marker.bindPopup(displayName).openPopup();
-    }
+    // Notify parent to place/move the destination marker via shared state
+    onDestinationSelect?.(lat, lon, displayName);
   };
 
   // Format suggestion for display

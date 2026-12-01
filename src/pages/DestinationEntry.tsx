@@ -68,6 +68,13 @@ export default function DestinationEntry() {
     if (route) setRouteData(route);
   };
 
+  const handleSearchSelect = (lat: number, lng: number, address: string) => {
+    setDestination(address);
+    setDestinationLat(lat);
+    setDestinationLng(lng);
+    setRouteData(null);
+  };
+
   // Fare estimate: prefer the routed road distance, fall back to straight-line.
   let fareEstimate: {
     distanceKm: number;
@@ -175,7 +182,7 @@ export default function DestinationEntry() {
           <DestinationSearch
             value={destination}
             onChange={(e) => setDestination(e.target.value)}
-            mapRef={mapRef}
+            onDestinationSelect={handleSearchSelect}
           />
 
           <div className="mt-6">

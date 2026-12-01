@@ -50,10 +50,10 @@ const pickupIcon = L.divIcon({
   iconAnchor: [13, 13],
 });
 
-// Distinct (red) destination pin.
+// Dark blue destination pin.
 const destinationIcon = L.divIcon({
   className: "wayhome-destination-pin",
-  html: `<div style="background:#EF4444;border:4px solid #1E1B4B;border-radius:50%;width:26px;height:26px;box-shadow:0 2px 8px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;"><div style="width:9px;height:9px;background:#fff;border-radius:50%;"></div></div>`,
+  html: `<div style="background:#1E1B4B;border:4px solid #FDE047;border-radius:50%;width:26px;height:26px;box-shadow:0 2px 8px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;"><div style="width:9px;height:9px;background:#FDE047;border-radius:50%;"></div></div>`,
   iconSize: [26, 26],
   iconAnchor: [13, 13],
 });
@@ -258,13 +258,13 @@ export function MapView({
         />
 
         {pickup && (
-          <Marker position={pickup} icon={pickupIcon as any}>
+          <Marker {...({ position: pickup, icon: pickupIcon } as any)}>
             <Popup>Your Car Location (Pickup)</Popup>
           </Marker>
         )}
 
         {dest && (
-          <Marker position={dest} icon={destinationIcon as any}>
+          <Marker {...({ position: dest, icon: destinationIcon } as any)}>
             <Popup>Destination</Popup>
           </Marker>
         )}
@@ -306,10 +306,7 @@ export function LagosMap({ className }: { className?: string }) {
             url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
           } as any)}
         />
-        <Marker
-          position={[LAGOS_CENTER.lat, LAGOS_CENTER.lng]}
-          icon={pickupIcon as any}
-        >
+        <Marker {...({ position: [LAGOS_CENTER.lat, LAGOS_CENTER.lng], icon: pickupIcon } as any)}>
           <Popup>Your Car Location (Pickup)</Popup>
         </Marker>
       </MapContainer>
