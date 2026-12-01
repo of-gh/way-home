@@ -4,12 +4,13 @@ import { Header } from "@/components/header";
 import { DestinationSearch } from "@/components/destination-search";
 import { SavedDestinations } from "@/components/saved-destinations";
 import { ActionButton } from "@/components/action-button";
-import { MapView } from "@/components/map";
+import { MapView, type RouteData } from "@/components/map";
 import { Logo } from "@/components/logo";
 import { getPlateNumber } from "@/lib/profile";
 import {
-  getFareEstimateForDestination,
+  estimateFare,
   formatFare,
+  calculateDistance,
   LAGOS_CENTER,
 } from "@/lib/fare";
 
@@ -35,6 +36,7 @@ export default function DestinationEntry() {
   const [destination, setDestination] = useState(state?.destination || "");
   const [destinationLat, setDestinationLat] = useState(state?.lat);
   const [destinationLng, setDestinationLng] = useState(state?.lng);
+  const [routeData, setRouteData] = useState<RouteData | null>(null);
   const mapRef = useRef<any>(null);
 
   const savedDestinations = JSON.parse(
@@ -54,16 +56,46 @@ export default function DestinationEntry() {
     );
   };
 
-  const handleMapSelect = (lat: number, lng: number, address: string) => {
+  const handleMapSelect = (
+    lat: number,
+    lng: number,
+    address: string,
+    route?: RouteData
+  ) => {
     setDestination(address);
     setDestinationLat(lat);
     setDestinationLng(lng);
+    if (route) setRouteData(route);
   };
 
-  // Calculate fare estimate if we have destination coordinates
-  let fareEstimate: { distanceKm: number; fare: number; formattedFare: string } | null = null;
+  // Fare estimate: prefer the routed road distance, fall back to straight-line.
+  let fareEstimate: {
+    distanceKm: number;
+    durationMins: number;
+    fare: number;
+    formattedFare: string;
+    isStraightLine: boolean;
+  } | null = null;
+
   if (destinationLat != null && destinationLng != null) {
-    fareEstimate = getFareEstimateForDestination(destinationLat, destinationLng);
+    const distanceKm =
+      routeData?.roadDistanceKm ??
+      calculateDistance(
+        LAGOS_CENTER.lat,
+        LAGOS_CENTER.lng,
+        destinationLat,
+        destinationLng
+      );
+    const durationMins = routeData?.durationMins ?? (distanceKm / 30) * 60;
+    const fare = estimateFare(distanceKm, durationMins);
+
+    fareEstimate = {
+      distanceKm: Math.round(distanceKm * 10) / 10,
+      durationMins: Math.round(durationMins),
+      fare,
+      formattedFare: formatFare(fare),
+      isStraightLine: routeData?.isStraightLine ?? true,
+    };
   }
 
   const handleConfirm = () => {
@@ -73,6 +105,9 @@ export default function DestinationEntry() {
         destination,
         lat: destinationLat,
         lng: destinationLng,
+        distanceKm: fareEstimate?.distanceKm,
+        durationMins: fareEstimate?.durationMins,
+        fare: fareEstimate?.fare,
       },
     });
   };
@@ -99,11 +134,11 @@ export default function DestinationEntry() {
 
       {/* Header on top of map */}
       <div className="relative z-10">
-              <Header plateNumber={getPlateNumber()} />
-            </div>
-      
-            {/* Destination card overlaying on map */}
-            <div className="relative z-10 min-h-screen flex flex-col">
+        <Header plateNumber={getPlateNumber()} />
+      </div>
+
+      {/* Destination card overlaying on map */}
+      <div className="relative z-10 min-h-screen flex flex-col">
         <div className="flex-1" />
 
         <div className="bg-white rounded-t-3xl shadow-xl p-6 max-w-md mx-auto mb-6">
@@ -132,7 +167,7 @@ export default function DestinationEntry() {
                 Destination
               </div>
               <div className="text-sm font-medium text-navy">
-                {destination || "Enter destination address"}
+                {destination || "Tap the map to drop a pin"}
               </div>
             </div>
           </div>
@@ -155,17 +190,34 @@ export default function DestinationEntry() {
               <div className="flex justify-between items-start mb-2">
                 <div>
                   <div className="text-xs text-gray-300 uppercase tracking-wider font-medium">
-                    Estimated Distance
+                    {fareEstimate.isStraightLine ? "Est. Distance" : "Road Distance"}
                   </div>
-                  <div className="text-lg font-medium">{fareEstimate.distanceKm} km</div>
+                  <div className="text-lg font-medium">
+                    {fareEstimate.distanceKm} km
+                  </div>
                 </div>
                 <div>
                   <div className="text-xs text-gray-300 uppercase tracking-wider font-medium">
+                    Est. Duration
+                  </div>
+                  <div className="text-lg font-medium">
+                    {fareEstimate.durationMins} min
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="text-xs text-gray-300 uppercase tracking-wider font-medium">
                     Estimated Fare
                   </div>
-                  <div className="text-2xl font-bold">{fareEstimate.formattedFare}</div>
+                  <div className="text-2xl font-bold">
+                    {fareEstimate.formattedFare}
+                  </div>
                 </div>
               </div>
+              {fareEstimate.isStraightLine && (
+                <div className="text-[11px] text-gray-400 mt-1">
+                  Straight-line estimate — live routing unavailable.
+                </div>
+              )}
             </div>
           )}
 
@@ -173,7 +225,8 @@ export default function DestinationEntry() {
             onClick={handleConfirm}
             disabled={!destination.trim()}
           >
-            Confirm Wayhome Driver • {fareEstimate ? fareEstimate.formattedFare : "₦12,500"}
+            Confirm Wayhome Driver •{" "}
+            {fareEstimate ? fareEstimate.formattedFare : "₦12,500"}
           </ActionButton>
         </div>
       </div>
